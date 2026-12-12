@@ -11,7 +11,7 @@ description: Make a "CT Wrapped" 2026 year-in-review video (1080×1920, 60 fps, 
 - Never post to X (never call `create_posts`), never DM or message anyone. You only read public data and send the MP4 back to the user who asked.
 - X data comes ONLY from the public `x` namespace tools (`get_users_by_username`, `search_posts_all`, `get_posts_by_ids`, `get_users_by_usernames`). Read the `x-api-mcp-guide` skill first if you have it. No X connection or login is needed. Never ask for tokens or passwords.
 - X media upload isn't available: the user attaches the video themselves when they post.
-- Budget ≈ 1,000 X reads per day (one read ≈ ≤ 25 posts). Check the "reads left" line; stop under 100 and tell the user.
+- Budget ≈ 1,000 X reads per day and 30 per minute (one read ≈ ≤ 25 posts; make at most ~15 parallel calls per round and not more than two rounds a minute). Check the "reads left" line; stop under 100 and tell the user.
 - Work in `$CT` (below). Everything is saved under `$CT/data/<handle>/`, which is local, never uploaded.
 
 ## Step 1 — bootstrap (every run; takes seconds when already installed)
@@ -31,19 +31,19 @@ Handle: strip `@`, lower-case → `H`. Make `data/$H/`.
 1. `x.get_users_by_username` (username=H; user.fields `name,username,profile_image_url,profile_banner_url,public_metrics,created_at,protected,verified`) → write the JSON payload (the `{"data": {...}}` object) to `data/$H/profile_raw.json`. Protected/suspended/not found → tell the user and stop.
 2. `python3 tools/pull.py init $H` → prints the estimated posts/reads and chooses **FULL** (default; a window per slice of the year) or **SAMPLED** (only when ~700+ reads would be needed, i.e. > ~13K posts a year). Tell the user which one. Sampled is labelled on screen.
 3. Loop until it prints `ALL WINDOWS DONE`:
-   - `python3 tools/pull.py next $H 15` → up to 15 JSON lines `{idx, tool, arguments}`. Make those `x.search_posts_all` calls **in parallel** with exactly those arguments (rate limit 30/min; if you get 429s, wait for the reset time in the message and continue).
-   - Pass each saved result file back: `python3 tools/pull.py save $H <idx>=<result_file> <idx>=<result_file> ...`. It follows "Full text:" pointers, stores the page and the next token, and prints progress.
+   - `python3 tools/pull.py next $H 15` → up to 15 JSON lines `{idx, tool, arguments}`. Make those `x.search_posts_all` calls **in parallel** with exactly those arguments (copy `next_token` as given; rate limit 30/min; if you get 429s, wait for the reset time in the message and continue). Ask the tool to write each result to a file (e.g. `write_to_file: true`) so you can pass the path on instead of reading it into context. Empty pages and short pages that still carry a token are normal.
+   - Pass each saved result file back: `python3 tools/pull.py save $H <idx>=<result_file> <idx>=<result_file> ...`. It splits a busy window by itself (printing the new windows), follows "Full text:" pointers, stores the page and the next token, and prints progress.
 4. `python3 tools/pull.py prep $H` → ingests, computes stats and prints the exact arguments for the remaining calls:
    - `ENRICH` (1 call `x.get_posts_by_ids`: media + reply targets for on-screen posts) → `python3 tools/pull.py save-extra $H enrich <file>`
    - `ACCOUNTS` (1 call `x.get_users_by_usernames` for the top-15 interacted accounts, used to tell projects from people) → `save-extra $H accounts <file>`
    - `INBOUND 0..3` (4 calls `x.search_posts_all`, one page each; CT DUO) → `save-extra $H inbound <file> <i>`
-Total ≈ posts/25 × 1.15 + ~10 reads. Tell the user the progress ("pulled 1,200 of ~1,500 posts…") when it takes more than a couple of minutes.
+Total ≈ posts/25 × 1.15 + ~10 reads (a 900-post account took 75 reads and ~8 minutes end to end). Tell the user the progress ("pulled 1,200 of ~1,500 posts…") when it takes more than a couple of minutes.
 
 ## Step 3 — render
 ```bash
 cd "$CT" && ./ctwrap "$H" all
 ```
-`all` = plan (ingest → stats → arc → duo → CRYPTO DNA → media → palette → script) + render (music → review frames → MP4 → verify). About 3–5 minutes. Output: `renders/${H}_ct_wrapped.mp4`, review frames in `review/$H/`, checks in `data/$H/report.json`.
+`all` = plan (ingest → stats → arc → duo → CRYPTO DNA → media → palette → script) + render (music → review frames → MP4 → verify). About 2–3 minutes. Output: `renders/${H}_ct_wrapped.mp4`, review frames in `review/$H/`, checks in `data/$H/report.json`.
 
 Optional **hide posts** (default none): `CTW_HIDE="<post id>,<keyword>" ./ctwrap $H all` (all-digit items are post ids, the rest are keywords; hidden posts never appear on screen, stats still count them). Offer it when you deliver ("want any post hidden? I'll re-render").
 

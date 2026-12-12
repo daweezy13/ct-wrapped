@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROO
 CFG = json.load(open('config/thresholds.json')); YEAR = CFG['year']
 POST_FIELDS = ["created_at", "public_metrics", "attachments", "note_post", "text", "conversation_id", "entities"]
 COMMON = {"post.fields": POST_FIELDS, "expansions": ["referenced_posts", "in_reply_to_user_id", "attachments.media_keys"],
-          "media.fields": ["type", "url", "preview_image_url", "variants"], "max_results": 100, "sort_order": "recency"}
+          "media.fields": ["type", "url", "preview_image_url", "variants"], "max_results": 25, "sort_order": "recency"}
 BUDGET_READS = 700          # reads we are willing to spend on one video (daily budget is ~1,000)
 MAX_PAGES_SAMPLED = 1
 
@@ -76,6 +76,16 @@ def save_pages(h, items):
         tok = (d.get('meta') or {}).get('next_token')
         w['token'] = tok; w['done'] = (not tok) or len(data) == 0 or w['page'] >= w['maxp']
         if 'rate limit' in txt.lower() and not data: print(f'WARNING window {i}: rate limited? re-run it later'); w['done'] = False
+        ts = [t['created_at'] for t in data if t.get('created_at')]
+        if ts: w['oldest'] = min(ts + ([w['oldest']] if w.get('oldest') else []))
+        # straggler: a busy window still open after 3 pages -> split the not-yet-read remainder [start, oldest seen) into 3 fresh windows (no extra reads)
+        if not w['done'] and w['page'] >= 3 and w.get('oldest') and w['oldest'][:19] > w['start'][:19].replace('Z', ''):
+            a = datetime.fromisoformat(w['start'].replace('Z', '+00:00')); b = datetime.fromisoformat(w['oldest'].replace('Z', '+00:00'))
+            if (b - a).total_seconds() > 3 * 3600:
+                k = 3; step = (b - a) / k; w['done'] = True; w['split'] = True
+                for j in range(k):
+                    st['windows'].append(dict(idx=len(st['windows']), start=iso(a + step * j), end=iso(a + step * (j + 1)), page=0, token=None, done=False, n=0, maxp=w['maxp']))
+                print(f'window {i} is busy: split its unread part into windows {len(st["windows"]) - k}..{len(st["windows"]) - 1}')
     save(h, 'pull.json', st); status(h)
 
 def status(h):
@@ -94,7 +104,7 @@ def prep(h):
     k = 4; step = (now - y0) / k
     for i in range(k):
         a = dict(COMMON, query=f"(to:{prof['username']} OR @{prof['username']}) -from:{prof['username']}", start_time=iso(y0 + step * i), end_time=iso(y0 + step * (i + 1)) if i < k - 1 else None,
-                 max_results=100, **{'user.fields': ["username", "profile_image_url"]}); a['expansions'] = ["author_id"]; a.pop('media.fields', None); a['post.fields'] = ["created_at", "author_id"]
+                 max_results=25, **{'user.fields': ["username", "profile_image_url"]}); a['expansions'] = ["author_id"]; a.pop('media.fields', None); a['post.fields'] = ["created_at", "author_id"]
         if a['end_time'] is None: del a['end_time']
         print(f'INBOUND {i} ->', json.dumps(dict(tool='x.search_posts_all', arguments=a)), f'\n   save with: tools/pull.py save-extra {h} inbound <result_file> {i}')
     print('ONE page per inbound window is enough (4 reads). The CT DUO screen labels it a sample.')
