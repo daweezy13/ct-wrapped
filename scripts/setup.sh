@@ -30,6 +30,7 @@ fi
 find_chrome() {
   for c in "${CHROME_PATH:-}" /usr/bin/google-chrome /usr/bin/google-chrome-stable /usr/bin/chromium /usr/bin/chromium-browser \
            "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" "$(command -v google-chrome 2>/dev/null)" "$(command -v chromium 2>/dev/null)"; do
+    [ -n "${CTW_FORCE_DOWNLOAD:-}" ] && break   # test hook: ignore system Chrome
     [ -n "$c" ] && [ -x "$c" ] && { echo "$c"; return; }
   done
   # previously downloaded by this script
