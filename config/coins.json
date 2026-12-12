@@ -1,0 +1,346 @@
+{
+ "_doc": "Curated coin list for the CRYPTO DNA screen. Matching is conservative: $TICKER (any case) always counts; aliases are whole-word, case-insensitive names (never inside @handles or URLs); bare_upper lets an all-caps bare ticker count as a whole word (e.g. 'BTC', 'SOL') - lowercase bare words like 'sol', 'link', 'op' never count. One count per post. color = badge background (ticker monogram, no logos).",
+ "min_mentions": 3,
+ "coins": [
+  {
+   "ticker": "BTC",
+   "name": "Bitcoin",
+   "color": "#F7931A",
+   "aliases": [
+    "bitcoin"
+   ],
+   "bare_upper": true
+  },
+  {
+   "ticker": "ETH",
+   "name": "Ethereum",
+   "color": "#627EEA",
+   "aliases": [
+    "ethereum"
+   ],
+   "bare_upper": true
+  },
+  {
+   "ticker": "SOL",
+   "name": "Solana",
+   "color": "#9945FF",
+   "aliases": [],
+   "bare_upper": true
+  },
+  {
+   "ticker": "BNB",
+   "name": "BNB",
+   "color": "#F3BA2F",
+   "aliases": [],
+   "bare_upper": true
+  },
+  {
+   "ticker": "XRP",
+   "name": "XRP",
+   "color": "#23292F",
+   "aliases": [],
+   "bare_upper": true
+  },
+  {
+   "ticker": "DOGE",
+   "name": "Dogecoin",
+   "color": "#C2A633",
+   "aliases": [
+    "dogecoin"
+   ],
+   "bare_upper": true
+  },
+  {
+   "ticker": "ADA",
+   "name": "Cardano",
+   "color": "#0033AD",
+   "aliases": [],
+   "bare_upper": false
+  },
+  {
+   "ticker": "AVAX",
+   "name": "Avalanche",
+   "color": "#E84142",
+   "aliases": [],
+   "bare_upper": true
+  },
+  {
+   "ticker": "LINK",
+   "name": "Chainlink",
+   "color": "#2A5ADA",
+   "aliases": [],
+   "bare_upper": false
+  },
+  {
+   "ticker": "TON",
+   "name": "Toncoin",
+   "color": "#0098EA",
+   "aliases": [
+    "toncoin"
+   ],
+   "bare_upper": false
+  },
+  {
+   "ticker": "SUI",
+   "name": "Sui",
+   "color": "#4DA2FF",
+   "aliases": [],
+   "bare_upper": false
+  },
+  {
+   "ticker": "HYPE",
+   "name": "Hyperliquid",
+   "color": "#50D2C1",
+   "aliases": [],
+   "bare_upper": false
+  },
+  {
+   "ticker": "TRX",
+   "name": "TRON",
+   "color": "#FF060A",
+   "aliases": [],
+   "bare_upper": true
+  },
+  {
+   "ticker": "DOT",
+   "name": "Polkadot",
+   "color": "#E6007A",
+   "aliases": [
+    "polkadot"
+   ],
+   "bare_upper": false
+  },
+  {
+   "ticker": "LTC",
+   "name": "Litecoin",
+   "color": "#345D9D",
+   "aliases": [
+    "litecoin"
+   ],
+   "bare_upper": true
+  },
+  {
+   "ticker": "BCH",
+   "name": "Bitcoin Cash",
+   "color": "#8DC351",
+   "aliases": [
+    "bitcoin cash"
+   ],
+   "bare_upper": true
+  },
+  {
+   "ticker": "XLM",
+   "name": "Stellar",
+   "color": "#14B6E7",
+   "aliases": [],
+   "bare_upper": true
+  },
+  {
+   "ticker": "NEAR",
+   "name": "NEAR",
+   "color": "#00C08B",
+   "aliases": [],
+   "bare_upper": false
+  },
+  {
+   "ticker": "APT",
+   "name": "Aptos",
+   "color": "#06F7F7",
+   "aliases": [],
+   "bare_upper": false
+  },
+  {
+   "ticker": "ARB",
+   "name": "Arbitrum",
+   "color": "#28A0F0",
+   "aliases": [],
+   "bare_upper": false
+  },
+  {
+   "ticker": "OP",
+   "name": "Optimism",
+   "color": "#FF0420",
+   "aliases": [],
+   "bare_upper": false
+  },
+  {
+   "ticker": "UNI",
+   "name": "Uniswap",
+   "color": "#FF007A",
+   "aliases": [],
+   "bare_upper": false
+  },
+  {
+   "ticker": "AAVE",
+   "name": "Aave",
+   "color": "#B6509E",
+   "aliases": [],
+   "bare_upper": true
+  },
+  {
+   "ticker": "ENA",
+   "name": "Ethena",
+   "color": "#111111",
+   "aliases": [],
+   "bare_upper": false
+  },
+  {
+   "ticker": "TAO",
+   "name": "Bittensor",
+   "color": "#222222",
+   "aliases": [
+    "bittensor"
+   ],
+   "bare_upper": false
+  },
+  {
+   "ticker": "ZEC",
+   "name": "Zcash",
+   "color": "#F4B728",
+   "aliases": [
+    "zcash"
+   ],
+   "bare_upper": true
+  },
+  {
+   "ticker": "PEPE",
+   "name": "Pepe",
+   "color": "#3D8130",
+   "aliases": [],
+   "bare_upper": true
+  },
+  {
+   "ticker": "WIF",
+   "name": "dogwifhat",
+   "color": "#C49A6C",
+   "aliases": [
+    "dogwifhat"
+   ],
+   "bare_upper": true
+  },
+  {
+   "ticker": "BONK",
+   "name": "Bonk",
+   "color": "#F8A51C",
+   "aliases": [],
+   "bare_upper": true
+  },
+  {
+   "ticker": "SHIB",
+   "name": "Shiba Inu",
+   "color": "#FFA409",
+   "aliases": [
+    "shiba inu"
+   ],
+   "bare_upper": true
+  },
+  {
+   "ticker": "FLOKI",
+   "name": "Floki",
+   "color": "#F0A400",
+   "aliases": [],
+   "bare_upper": true
+  },
+  {
+   "ticker": "POPCAT",
+   "name": "Popcat",
+   "color": "#F2A93B",
+   "aliases": [
+    "popcat"
+   ],
+   "bare_upper": true
+  },
+  {
+   "ticker": "MOG",
+   "name": "Mog Coin",
+   "color": "#6B4CE6",
+   "aliases": [
+    "mog coin"
+   ],
+   "bare_upper": false
+  },
+  {
+   "ticker": "BRETT",
+   "name": "Brett",
+   "color": "#2D63F2",
+   "aliases": [],
+   "bare_upper": false
+  },
+  {
+   "ticker": "FARTCOIN",
+   "name": "Fartcoin",
+   "color": "#7CB342",
+   "aliases": [
+    "fartcoin"
+   ],
+   "bare_upper": true
+  },
+  {
+   "ticker": "PENGU",
+   "name": "Pudgy Penguins",
+   "color": "#6FB6F2",
+   "aliases": [],
+   "bare_upper": true
+  },
+  {
+   "ticker": "TRUMP",
+   "name": "Official Trump",
+   "color": "#C9A227",
+   "aliases": [],
+   "bare_upper": false
+  },
+  {
+   "ticker": "SPX",
+   "name": "SPX6900",
+   "color": "#E5A50A",
+   "aliases": [
+    "spx6900"
+   ],
+   "bare_upper": false
+  },
+  {
+   "ticker": "MEW",
+   "name": "cat in a dogs world",
+   "color": "#E7A33E",
+   "aliases": [],
+   "bare_upper": false
+  },
+  {
+   "ticker": "GIGA",
+   "name": "Gigachad",
+   "color": "#777777",
+   "aliases": [],
+   "bare_upper": false
+  },
+  {
+   "ticker": "NEIRO",
+   "name": "Neiro",
+   "color": "#E5B85C",
+   "aliases": [],
+   "bare_upper": false
+  },
+  {
+   "ticker": "TURBO",
+   "name": "Turbo",
+   "color": "#3FA34D",
+   "aliases": [],
+   "bare_upper": false
+  },
+  {
+   "ticker": "MOODENG",
+   "name": "Moo Deng",
+   "color": "#E58FA6",
+   "aliases": [
+    "moodeng"
+   ],
+   "bare_upper": true
+  },
+  {
+   "ticker": "PNUT",
+   "name": "Peanut the Squirrel",
+   "color": "#C68A4E",
+   "aliases": [],
+   "bare_upper": false
+  }
+ ]
+}

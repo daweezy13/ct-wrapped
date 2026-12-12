@@ -1,0 +1,12 @@
+data/
+renders/
+out
+review/
+previous/
+previews/
+node_modules/
+.chrome/
+.ctw_env
+__pycache__/
+*.wav
+*.mp4

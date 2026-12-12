@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# CT Wrapped: one entry command.  ./ctwrap <handle> [stage]
+#   stages: plan (ingest..script, prints the shot list) | render (music+stills+mp4+verify) | all
+# Data must already be in data/<handle>/ (see skill/SKILL.md step 2; tools/pull.py does the bookkeeping).
+set -euo pipefail
+cd "$(dirname "$0")"
+[ -f .ctw_env ] && source .ctw_env
+H="${1#@}"; H="${H,,}"; STAGE="${2:-all}"; TAG="${CTW_TAG:-}"   # CTW_TAG=_v8 keeps earlier renders
+if [[ -n "${CTW_HIDE:-}" ]]; then   # CTW_HIDE="1234567890123456789,giveaway" -> data/<h>/hide.json (ids = all-digit items, rest = keywords)
+  python3 -c "import json,sys;it=[x.strip() for x in sys.argv[1].split(',') if x.strip()];json.dump({'ids':[x for x in it if x.isdigit()],'keywords':[x for x in it if not x.isdigit()]},open('data/$H/hide.json','w'))" "$CTW_HIDE"
+fi
+if [[ "$STAGE" == plan || "$STAGE" == all ]]; then
+  python3 -m ctw.ingest "$H"; python3 -m ctw.stats "$H" >/dev/null; python3 -m ctw.arc "$H"; python3 -m ctw.duo "$H" >/dev/null; python3 -m ctw.dna "$H"
+  python3 -m ctw.media "$H"; python3 -m ctw.palette "$H" >/dev/null; python3 -m ctw.script "$H"
+fi
+if [[ "$STAGE" == render || "$STAGE" == all ]]; then
+  python3 -m ctw.music "$H"
+  STYLE=$(python3 -c "import json;print(json.load(open('data/$H/script.json'))['music'])")
+  rm -rf "review/$H$TAG"; (cd render && node render.js "$H" stills "../review/$H$TAG")
+  mkdir -p renders && ln -sfn renders out
+  (cd render && node render.js "$H" full "../data/$H/music_${STYLE}.wav" "../renders/${H}_ct_wrapped${TAG}.mp4")
+  python3 -m ctw.verify "$H" "$TAG"
+fi

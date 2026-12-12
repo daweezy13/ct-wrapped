@@ -1,0 +1,108 @@
+{
+  "year": 2026,
+  "timezone": "America/Vancouver",
+  "bpm": 90,
+  "max_beats": 52,
+  "arc_rules": {
+    "main_character": {
+      "top_post_share_min": 0.25
+    },
+    "reply_guy": {
+      "reply_impression_share_min": 0.6,
+      "alt_reply_post_share_min": 0.75,
+      "alt_reply_impression_share_min": 0.45
+    },
+    "builder": {
+      "build_post_share_of_originals_min": 0.3,
+      "min_build_posts": 3
+    },
+    "machine": {
+      "streak_days_min": 45,
+      "active_days_min": 250,
+      "sampled_posts_per_day_min": 3,
+      "sampled_months_min": 5,
+      "note": "sampled mode: pooled window rate capped at lifetime average"
+    },
+    "signal_booster": {
+      "note": "fallback"
+    }
+  },
+  "top_posts": {
+    "count_max": 3,
+    "count_min": 3,
+    "min_views": 50
+  },
+  "showcase": {
+    "count": 3
+  },
+  "low_activity": {
+    "min_posts": 30,
+    "min_originals_for_top_posts": 3
+  },
+  "builder_keywords": [
+    "built",
+    "building",
+    "shipped",
+    "ship",
+    "launch",
+    "launched",
+    "live",
+    "demo",
+    "beta",
+    "v1",
+    "v2",
+    "github",
+    "repo",
+    "app",
+    "tool",
+    "dashboard",
+    "terminal",
+    "game",
+    "bot",
+    "prototype",
+    "mvp",
+    "deployed",
+    "release"
+  ],
+  "final_copy": {
+    "default": [
+      "MORE BUILDING.",
+      "MORE GROWTH."
+    ],
+    "reply_guy": [
+      "MORE BUILDING.",
+      "MORE GROWTH."
+    ],
+    "builder": [
+      "MORE BUILDING.",
+      "MORE GROWTH."
+    ],
+    "main_character": [
+      "MORE MOMENTS.",
+      "MORE GROWTH."
+    ],
+    "machine": [
+      "MORE DAYS ON.",
+      "MORE GROWTH."
+    ],
+    "signal_booster": [
+      "MORE SIGNAL.",
+      "MORE GROWTH."
+    ]
+  },
+  "music": {
+    "reply_guy": "rnb",
+    "main_character": "cinematic",
+    "builder": "lofi",
+    "machine": "neosoul",
+    "signal_booster": "funk"
+  },
+  "hide": {
+    "ids": [],
+    "keywords": []
+  },
+  "duo": {
+    "enabled": true,
+    "beats": 3
+  }
+}
